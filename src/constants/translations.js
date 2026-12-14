@@ -216,6 +216,34 @@ export const TRANSLATIONS = {
     storageSyncSubtitle: 'All data is stored 100% offline on this Android device.',
     btnExportJson: 'Export Backup (JSON)',
     btnResetDefaults: 'Reset to Factory Rates',
+    btnClearAllQuotes: 'Clear All Saved Quotations',
+    clearQuotesTitle: 'Clear All Quotations?',
+    clearQuotesMessage: 'This will permanently delete all saved quotations from this device.',
+    clearQuotesDone: 'All saved quotations have been cleared.',
+    faqTitle: 'Help & Calculation Guide (FAQ)',
+    faqSubtitle: 'Tap to view costing formulas & press tips',
+    faqItems: [
+      {
+        q: '1. Markup on Cost vs. Target Margin?',
+        a: 'Markup adds profit % on top of production cost (e.g. +30% on ₹100 = ₹130, which is 23.1% yield). Target Margin calculates selling price so profit equals that % of the final price.'
+      },
+      {
+        q: '2. Actual Consumption vs. Full Ream Purchase?',
+        a: 'Actual Consumption charges only for the exact sheets used (including wastage). Full Ream Purchase rounds up to whole reams.'
+      },
+      {
+        q: '3. Offset Print Slabs & CTP Plates?',
+        a: 'Offset printing charges per 1,000-sheet slab (rounded up) × Sides × Colors. CTP Plate count defaults to Sides × Colors unless overridden.'
+      },
+      {
+        q: '4. Bill Book Carbon Paper Cost?',
+        a: 'For 1 — Single, carbon cost is ₹0. For 2 — Duplicate / Triplicate, Carbon Sheets = Qty × Carbon Pages, and Cost = (Carbon Sheets × Carbon Ream Price) ÷ Carbon Ream Sheets.'
+      },
+      {
+        q: '5. Gripper Margin & Test 90° Turn?',
+        a: 'Gripper Margin reserves border space for press rollers. Use Test 90° Turn on Step 3 to preview straight vs. rotated sheet layouts and apply your preferred grain direction.'
+      }
+    ],
 
     // General Actions & Feedback
     btnBack: 'Back',
@@ -439,6 +467,34 @@ export const TRANSLATIONS = {
     storageSyncSubtitle: 'सभी डेटा 100% ऑफ़लाइन आपके मोबाइल में सुरक्षित रहता है।',
     btnExportJson: 'बैकअप एक्सपोर्ट (JSON)',
     btnResetDefaults: 'फैक्ट्री दरों पर रीसेट करें',
+    btnClearAllQuotes: 'सभी सेव कोटेशन हटाएँ',
+    clearQuotesTitle: 'सभी कोटेशन हटाएँ?',
+    clearQuotesMessage: 'यह इस डिवाइस से सभी सेव किए गए कोटेशन स्थायी रूप से हटा देगा।',
+    clearQuotesDone: 'सभी सेव किए गए कोटेशन हटा दिए गए हैं।',
+    faqTitle: 'सहायता एवं गणना गाइड (FAQ)',
+    faqSubtitle: 'कॉस्टिंग सूत्र और प्रेस टिप्स देखने के लिए टैप करें',
+    faqItems: [
+      {
+        q: '1. मार्कअप बनाम टारगेट मार्जिन?',
+        a: 'मार्कअप उत्पादन लागत पर लाभ % जोड़ता है (जैसे ₹100 पर +30% = ₹130, यानी 23.1% यील्ड)। टारगेट मार्जिन अंतिम बिक्री मूल्य पर आपका लक्षित लाभ % रखता है।'
+      },
+      {
+        q: '2. वास्तविक खपत बनाम पूर्ण रीम खरीद?',
+        a: 'वास्तविक खपत केवल उपयोग की गई शीट (वेस्टेज सहित) की लागत जोड़ती है। पूर्ण रीम खरीद पूरे रीम के हिसाब से गणना करती है।'
+      },
+      {
+        q: '3. ऑफसेट प्रिंट स्लैब और CTP प्लेटें?',
+        a: 'ऑफसेट प्रिंटिंग 1,000-शीट स्लैब × साइड्स × रंगों के अनुसार जुड़ती है। CTP प्लेटें डिफ़ॉल्ट रूप से साइड्स × रंग होती हैं।'
+      },
+      {
+        q: '4. बिल बुक कार्बन पेपर लागत?',
+        a: '1 — सिंगल में कार्बन लागत ₹0 होती है। 2 — डुप्लीकेट / ट्रिप्लीकेट में कार्बन शीट = मात्रा × कार्बन पेज, और लागत = (कार्बन शीट × कार्बन रीम दर) ÷ कार्बन रीम शीटें।'
+      },
+      {
+        q: '5. ग्रिपर मार्जिन और 90° घुमाकर देखें?',
+        a: 'ग्रिपर मार्जिन मशीन रोलर के लिए बॉर्डर छोड़ता है। चरण 3 में 90° घुमाकर देखें बटन से आप सीधा या रोटेटेड लेआउट चुनकर Apply कर सकते हैं।'
+      }
+    ],
 
     // General Actions & Feedback
     btnBack: 'पीछे जाएँ',
@@ -662,6 +718,34 @@ export const TRANSLATIONS = {
     storageSyncSubtitle: 'બધો ડેટા 100% તમારા ઉપકરણ પર સુરક્ષિત રીતે સંગ્રહાયેલ છે.',
     btnExportJson: 'બેકઅપ નિકાસ (JSON)',
     btnResetDefaults: 'ફેક્ટરી દરો પર રીસેટ કરો',
+    btnClearAllQuotes: 'બધા સાચવેલા કોટેશન કાઢી નાખો',
+    clearQuotesTitle: 'બધા કોટેશન કાઢી નાખો?',
+    clearQuotesMessage: 'આ ઉપકરણમાંથી બધા સાચવેલા કોટેશન કાયમ માટે કાઢી નાખવામાં આવશે.',
+    clearQuotesDone: 'બધા સાચવેલા કોટેશન કાઢી નાખવામાં આવ્યા છે.',
+    faqTitle: 'મદદ અને ગણતરી માર્ગદર્શિકા (FAQ)',
+    faqSubtitle: 'કોસ્ટિંગ ફોર્મ્યુલા અને પ્રેસ ટિપ્સ જોવા માટે ટેપ કરો',
+    faqItems: [
+      {
+        q: '1. માર્કઅપ વિ. ટાર્ગેટ માર્જિન?',
+        a: 'માર્કઅપ ઉત્પાદન ખર્ચ પર નફો % ઉમેરે છે (જેમ કે ₹100 પર +30% = ₹130, એટલે કે 23.1% યીલ્ડ). ટાર્ગેટ માર્જિન અંતિમ વેચાણ કિંમત પર નફો % નક્કી કરે છે.'
+      },
+      {
+        q: '2. વાસ્તવિક વપરાશ વિ. સંપૂર્ણ રીમ ખરીદી?',
+        a: 'વાસ્તવિક વપરાશ ફક્ત વપરાયેલી શીટ્સ (બગાડ સહિત) નો ખર્ચ ગણે છે. સંપૂર્ણ રીમ ખરીદી આખા રીમ પ્રમાણે ગણતરી કરે છે.'
+      },
+      {
+        q: '3. ઓફસેટ પ્રિન્ટ સ્લેબ અને CTP પ્લેટ્સ?',
+        a: 'ઓફસેટ પ્રિન્ટિંગ 1,000-શીટ સ્લેબ × બાજુ × રંગ મુજબ ગણાય છે. CTP પ્લેટ્સ ડિફોલ્ટ રીતે બાજુ × રંગ હોય છે.'
+      },
+      {
+        q: '4. બિલ બુક કાર્બન પેપર ખર્ચ?',
+        a: '1 — સિંગલમાં કાર્બન ખર્ચ ₹0 હોય છે. 2 — ડુપ્લિકેટ / ટ્રિપ્લિકેટમાં કાર્બન શીટ્સ = જથ્થો × કાર્બન પેજ, અને ખર્ચ = (કાર્બન શીટ્સ × કાર્બન રીમ ભાવ) ÷ કાર્બન રીમ શીટ્સ.'
+      },
+      {
+        q: '5. ગ્રીપર માર્જિન અને 90° ફેરવીને જુઓ?',
+        a: 'ગ્રીપર માર્જિન પ્રેસ રોલર્સ માટે બોર્ડર રાખે છે. પગલું 3 માં 90° ફેરવીને જુઓ બટનથી તમે સીધું કે રોટેટેડ લેઆઉટ Apply કરી શકો છો.'
+      }
+    ],
 
     // General Actions & Feedback
     btnBack: 'પાછળ જાઓ',

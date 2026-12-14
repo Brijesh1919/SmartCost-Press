@@ -17,7 +17,7 @@ import { formatRupee, formatIndianNumber } from '../utils/currency';
 import { shareQuotationPdf, buildQuotationPlainText } from '../utils/pdfGenerator';
 
 export default function QuotationDetailScreen({ quotation, onBack, onDuplicate, onDeleted }) {
-  const { theme, t } = useAppSettings();
+  const { theme, t, settings } = useAppSettings();
   const [currentQuote, setCurrentQuote] = useState(quotation);
   const [isExporting, setIsExporting] = useState(false);
 
@@ -50,7 +50,7 @@ export default function QuotationDetailScreen({ quotation, onBack, onDuplicate, 
   const handleSharePdf = async () => {
     try {
       setIsExporting(true);
-      await shareQuotationPdf(currentQuote);
+      await shareQuotationPdf(currentQuote, settings);
     } catch (e) {
       Alert.alert('Export Error', 'Unable to generate PDF: ' + e.message);
     } finally {
@@ -59,7 +59,7 @@ export default function QuotationDetailScreen({ quotation, onBack, onDuplicate, 
   };
 
   const handleCopyQuote = async () => {
-    const text = buildQuotationPlainText(currentQuote);
+    const text = buildQuotationPlainText(currentQuote, settings);
     await Clipboard.setStringAsync(text);
     Alert.alert('Copied', t.copiedToClipboard);
   };

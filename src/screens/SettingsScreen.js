@@ -4,7 +4,7 @@
  * Faithful to Stitch Screen (75af58f46f2140ce8c286cd2adcbe6d4).
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Alert, TouchableOpacity } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useAppSettings } from '../context/AppSettingsContext';
@@ -12,9 +12,11 @@ import Card from '../components/Card';
 import InputField from '../components/InputField';
 import PillGroup from '../components/PillGroup';
 import ActionButton from '../components/ActionButton';
+import { clearAllQuotations } from '../storage/quotationStorage';
 
 export default function SettingsScreen() {
   const { theme, t, settings, updateSettings, setLanguage, setTheme, resetSettings } = useAppSettings();
+  const [showFaq, setShowFaq] = useState(false);
 
   const handleResetDefaults = () => {
     Alert.alert(
@@ -28,6 +30,24 @@ export default function SettingsScreen() {
           onPress: async () => {
             await resetSettings();
             Alert.alert('Reset Complete', 'Default press rates have been restored.');
+          }
+        }
+      ]
+    );
+  };
+
+  const handleClearAllQuotes = () => {
+    Alert.alert(
+      t.clearQuotesTitle,
+      t.clearQuotesMessage,
+      [
+        { text: t.btnCancel, style: 'cancel' },
+        {
+          text: t.btnConfirm,
+          style: 'destructive',
+          onPress: async () => {
+            await clearAllQuotations();
+            Alert.alert('Cleared', t.clearQuotesDone);
           }
         }
       ]
@@ -223,6 +243,56 @@ export default function SettingsScreen() {
         />
       </Card>
 
+      {/* Collapsible Help & Calculation Guide (FAQ) */}
+      <Card>
+        <TouchableOpacity
+          onPress={() => setShowFaq(!showFaq)}
+          activeOpacity={0.7}
+          style={styles.faqHeaderRow}
+        >
+          <View style={styles.faqTitleGroup}>
+            <MaterialIcons name="help-outline" size={20} color={theme.colors.primaryContainer} />
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.cardHeaderTitle, { color: theme.colors.textPrimary }]}>
+                {t.faqTitle}
+              </Text>
+              <Text style={[styles.faqSubtitle, { color: theme.colors.textSecondary }]}>
+                {t.faqSubtitle}
+              </Text>
+            </View>
+          </View>
+          <MaterialIcons
+            name={showFaq ? 'expand-less' : 'expand-more'}
+            size={22}
+            color={theme.colors.primaryContainer}
+          />
+        </TouchableOpacity>
+
+        {showFaq && (
+          <View style={[styles.faqList, { borderTopColor: theme.colors.divider }]}>
+            {(t.faqItems || []).map((item, idx) => (
+              <View
+                key={`faq-${idx}`}
+                style={[
+                  styles.faqItem,
+                  idx < t.faqItems.length - 1 && {
+                    borderBottomColor: theme.colors.divider,
+                    borderBottomWidth: 1
+                  }
+                ]}
+              >
+                <Text style={[styles.faqQuestion, { color: theme.colors.textPrimary }]}>
+                  {item.q}
+                </Text>
+                <Text style={[styles.faqAnswer, { color: theme.colors.textSecondary }]}>
+                  {item.a}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
+      </Card>
+
       {/* Local Storage Actions */}
       <Card>
         <Text style={[styles.cardHeaderTitle, { color: theme.colors.textPrimary, marginBottom: 8 }]}>
@@ -230,12 +300,27 @@ export default function SettingsScreen() {
         </Text>
 
         <ActionButton
+          title={t.btnClearAllQuotes}
+          icon="delete-sweep"
+          variant="outline"
+          onPress={handleClearAllQuotes}
+        />
+
+        <ActionButton
           title={t.btnResetDefaults}
           icon="restart-alt"
           variant="danger"
           onPress={handleResetDefaults}
+          style={{ marginTop: 8 }}
         />
       </Card>
+
+      {/* Subtle Version Footer */}
+      <View style={styles.versionFooter}>
+        <Text style={[styles.versionText, { color: theme.colors.textMuted }]}>
+          SmartCost Press v1.0.0 • 100% Offline
+        </Text>
+      </View>
     </ScrollView>
   );
 }
@@ -275,6 +360,49 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     textAlign: 'center'
+  },
+  faqHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8
+  },
+  faqTitleGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    flex: 1
+  },
+  faqSubtitle: {
+    fontSize: 11,
+    marginTop: 1
+  },
+  faqList: {
+    marginTop: 12,
+    paddingTop: 10,
+    borderTopWidth: 1
+  },
+  faqItem: {
+    paddingVertical: 8
+  },
+  faqQuestion: {
+    fontSize: 12.5,
+    fontWeight: '700',
+    marginBottom: 3
+  },
+  faqAnswer: {
+    fontSize: 12,
+    lineHeight: 17
+  },
+  versionFooter: {
+    alignItems: 'center',
+    marginTop: 14,
+    marginBottom: 4
+  },
+  versionText: {
+    fontSize: 11,
+    fontWeight: '500',
+    letterSpacing: 0.3
   }
 });
 

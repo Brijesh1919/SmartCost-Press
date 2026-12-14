@@ -19,7 +19,7 @@ import { formatRupee, formatIndianNumber } from '../utils/currency';
 import { shareQuotationPdf } from '../utils/pdfGenerator';
 
 export default function Step4SummaryScreen({ onBack, onSavedSuccess, onStartNew }) {
-  const { theme, t } = useAppSettings();
+  const { theme, t, settings } = useAppSettings();
   const { jobState, updateJobField, calculation, saveCurrentQuotation, setCurrentStep } = useCosting();
   const [showItemized, setShowItemized] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -62,7 +62,7 @@ export default function Step4SummaryScreen({ onBack, onSavedSuccess, onStartNew 
         results: calculation,
         totalAmount: calculation.finalAmount,
         unitPrice: calculation.unitPrice
-      });
+      }, settings);
     } catch (e) {
       Alert.alert('Export Error', 'Unable to generate/share PDF: ' + e.message);
     } finally {

@@ -16,7 +16,7 @@ import { formatRupee, formatIndianNumber } from '../utils/currency';
 import { buildQuotationPlainText, shareQuotationPdf } from '../utils/pdfGenerator';
 
 export default function QuotationsListScreen({ onSelectQuotation, onStartNew }) {
-  const { theme, t } = useAppSettings();
+  const { theme, t, settings } = useAppSettings();
   const [quotations, setQuotations] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('All');
@@ -56,7 +56,7 @@ export default function QuotationsListScreen({ onSelectQuotation, onStartNew }) 
   };
 
   const handleCopyQuote = async (quote) => {
-    const text = buildQuotationPlainText(quote);
+    const text = buildQuotationPlainText(quote, settings);
     await Clipboard.setStringAsync(text);
     Alert.alert('Copied', t.copiedToClipboard);
   };
@@ -146,7 +146,7 @@ export default function QuotationsListScreen({ onSelectQuotation, onStartNew }) 
 
           <TouchableOpacity
             style={styles.cardActionButton}
-            onPress={() => shareQuotationPdf(item)}
+            onPress={() => shareQuotationPdf(item, settings)}
           >
             <MaterialIcons name="share" size={16} color={theme.colors.textPrimary} />
             <Text style={[styles.cardActionText, { color: theme.colors.textPrimary }]}>PDF</Text>

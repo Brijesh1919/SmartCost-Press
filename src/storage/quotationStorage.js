@@ -134,6 +134,19 @@ export async function deleteQuotation(id) {
 }
 
 /**
+ * Clears all saved quotations from local storage.
+ */
+export async function clearAllQuotations() {
+  try {
+    await AsyncStorage.removeItem(STORAGE_KEYS.QUOTATIONS_V1);
+    return true;
+  } catch (error) {
+    console.error('Failed to clear all quotations:', error);
+    throw error;
+  }
+}
+
+/**
  * Loads a single quotation by ID.
  */
 export async function getQuotationById(id) {

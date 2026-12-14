@@ -12,7 +12,7 @@ import { formatRupee, formatIndianNumber } from './currency';
 /**
  * Builds standard HTML quotation layout for printing/PDF.
  */
-export function buildQuotationHtml(quotation) {
+export function buildQuotationHtml(quotation, pressProfile = null) {
   const {
     id = 'QT-DRAFT',
     createdAt = new Date().toISOString(),
@@ -26,6 +26,10 @@ export function buildQuotationHtml(quotation) {
     totalAmount = 0,
     unitPrice = 0
   } = quotation;
+
+  const pressName = pressProfile?.pressName?.trim() || 'Smart Printing Press';
+  const pressLocation = pressProfile?.location?.trim() || 'Dehradun, Uttarakhand';
+  const pressPhone = pressProfile?.phone?.trim() || '';
 
   const dateStr = new Date(createdAt).toLocaleDateString('en-IN', {
     day: '2-digit',
@@ -177,8 +181,8 @@ export function buildQuotationHtml(quotation) {
 <body>
   <div class="header">
     <div>
-      <h1 class="brand-title">Smart Printing Press</h1>
-      <div class="brand-sub">Commercial Offset & Digital Press • Dehradun, Uttarakhand</div>
+      <h1 class="brand-title">${pressName}</h1>
+      <div class="brand-sub">Commercial Offset & Digital Press • ${pressLocation}${pressPhone ? ` • ${pressPhone}` : ''}</div>
     </div>
     <div class="quote-badge">
       <div class="quote-id">${id}</div>
@@ -266,8 +270,8 @@ export function buildQuotationHtml(quotation) {
   </div>
 
   <div class="footer">
-    <div>Smart Printing Press, Dehradun • Authorized Cost Quotation</div>
-    <div>Generated Offline with Smart Press Cost Calculator</div>
+    <div>${pressName}, ${pressLocation} • Authorized Cost Quotation</div>
+    <div>Generated Offline with SmartCost Press</div>
   </div>
 </body>
 </html>
@@ -278,9 +282,9 @@ export function buildQuotationHtml(quotation) {
  * Directly prints the quotation using Android / iOS native print service.
  * Includes Android's built-in "Save as PDF" option.
  */
-export async function printQuotation(quotation) {
+export async function printQuotation(quotation, pressProfile = null) {
   try {
-    const html = buildQuotationHtml(quotation);
+    const html = buildQuotationHtml(quotation, pressProfile);
     await Print.printAsync({ html });
   } catch (error) {
     console.error('Failed to print quotation:', error);
@@ -293,8 +297,8 @@ export async function printQuotation(quotation) {
  * Copies the generated PDF into FileSystem.documentDirectory so that Android's
  * FileProvider is granted read permission, avoiding "Not allowed to read file".
  */
-export async function shareQuotationPdf(quotation) {
-  const html = buildQuotationHtml(quotation);
+export async function shareQuotationPdf(quotation, pressProfile = null) {
+  const html = buildQuotationHtml(quotation, pressProfile);
 
   try {
     // 1. Generate PDF file from HTML
@@ -349,7 +353,7 @@ export async function shareQuotationPdf(quotation) {
 /**
  * Builds plain text summary for WhatsApp sharing or Clipboard.
  */
-export function buildQuotationPlainText(quotation) {
+export function buildQuotationPlainText(quotation, pressProfile = null) {
   const {
     id = 'QT-DRAFT',
     customerName = 'Walk-in Client',
@@ -360,7 +364,10 @@ export function buildQuotationPlainText(quotation) {
     inputs = {}
   } = quotation;
 
-  return `*SMART PRINTING PRESS, DEHRADUN*
+  const pressName = pressProfile?.pressName?.trim() || 'Smart Printing Press';
+  const pressLocation = pressProfile?.location?.trim() || 'Dehradun, Uttarakhand';
+
+  return `*${pressName.toUpperCase()} (${pressLocation})*
 *Quotation: ${id}*
 ------------------------------
 Client: ${customerName}
@@ -374,5 +381,5 @@ Sides: ${inputs.sides || 2} Sides | Colors: ${inputs.colorsPerSide || 4} Colors
 *TOTAL AMOUNT: ${formatRupee(totalAmount)}*
 ------------------------------
 Valid for 15 days. GST extra if applicable.
-Contact: Smart Printing Press, Dehradun`;
+Contact: ${pressName}, ${pressLocation}`;
 }
