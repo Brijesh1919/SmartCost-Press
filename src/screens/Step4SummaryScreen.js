@@ -322,14 +322,6 @@ export default function Step4SummaryScreen({ onBack, onSavedSuccess, onStartNew 
         {/* Primary Action Buttons */}
         <View style={styles.actionButtonGroup}>
           <ActionButton
-            title={t.btnSaveQuotation}
-            icon="save"
-            variant="primary"
-            loading={isSaving}
-            onPress={handleSaveQuotation}
-          />
-
-          <ActionButton
             title={t.btnExportPdf}
             icon="print"
             variant="secondary"
@@ -359,6 +351,7 @@ export default function Step4SummaryScreen({ onBack, onSavedSuccess, onStartNew 
           title={t.btnSave}
           icon="save"
           variant="success"
+          loading={isSaving}
           onPress={handleSaveQuotation}
           style={{ flex: 0.65 }}
         />

@@ -33,8 +33,22 @@ export async function saveSettings(newSettings) {
 
 export async function resetSettingsToDefaults() {
   try {
-    await AsyncStorage.setItem(STORAGE_KEYS.APP_SETTINGS_V1, JSON.stringify(DEFAULT_RATES));
-    return { ...DEFAULT_RATES };
+    const current = await loadSettings();
+    const updated = {
+      ...DEFAULT_RATES,
+      // Preserve Press Profile
+      ownerName: current.ownerName,
+      pressName: current.pressName,
+      pressSubtitle: current.pressSubtitle,
+      location: current.location,
+      phone: current.phone,
+      currency: current.currency,
+      // Preserve App Preferences
+      theme: current.theme,
+      language: current.language
+    };
+    await AsyncStorage.setItem(STORAGE_KEYS.APP_SETTINGS_V1, JSON.stringify(updated));
+    return updated;
   } catch (error) {
     console.error('Failed to reset settings:', error);
     throw error;
