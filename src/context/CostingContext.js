@@ -48,6 +48,7 @@ function getInitialJobState(settings) {
 
     // Step 3: Layout & Finishing
     manualUps: null,
+    forceOrientation: null,
     cuttingTotal: settings?.cuttingTotal || 300,
     otherTotal: settings?.otherTotal || 250,
     foldingPerPiece: DEFAULT_PRODUCT.defaultFolding || 0.3,
@@ -122,6 +123,7 @@ export function CostingProvider({ children }) {
       dieCuttingPerPiece: productObj.defaultDieCutting || 0,
       bindingPerPiece: productObj.defaultBinding || 0,
       manualUps: null,
+      forceOrientation: null,
       manualPlateCount: null
     }));
   };

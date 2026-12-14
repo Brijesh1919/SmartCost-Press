@@ -21,7 +21,7 @@ import { formatRupee } from '../utils/currency';
 
 export default function Step3LayoutScreen({ onNext, onBack }) {
   const { theme, t } = useAppSettings();
-  const { jobState, updateJobField, calculation, setCurrentStep } = useCosting();
+  const { jobState, updateJobField, updateJobFields, calculation, setCurrentStep } = useCosting();
 
   // Local state to support live "Test 90° Turn" preview
   const [testedOrientation, setTestedOrientation] = useState(null);
@@ -29,7 +29,27 @@ export default function Step3LayoutScreen({ onNext, onBack }) {
   const optimalLayout = calculation.layout;
   const finishing = calculation.finishing;
 
-  // Active layout derived from tested orientation or optimal calculation
+  // Unforced optimal layout for comparison in Test Preview banner
+  const bestAutoLayout = useMemo(() => {
+    if (!testedOrientation) return optimalLayout;
+    return calculateSheetLayout({
+      finishedWidth: jobState.finishedWidth,
+      finishedHeight: jobState.finishedHeight,
+      sheetWidth: jobState.sheetWidth,
+      sheetHeight: jobState.sheetHeight,
+      margin: jobState.margin
+    });
+  }, [
+    testedOrientation,
+    optimalLayout,
+    jobState.finishedWidth,
+    jobState.finishedHeight,
+    jobState.sheetWidth,
+    jobState.sheetHeight,
+    jobState.margin
+  ]);
+
+  // Active layout derived from tested orientation or current calculation
   const activeLayout = useMemo(() => {
     if (!testedOrientation) return optimalLayout;
     return calculateSheetLayout({
@@ -53,6 +73,8 @@ export default function Step3LayoutScreen({ onNext, onBack }) {
   const handleToggleOrientation = () => {
     if (testedOrientation) {
       setTestedOrientation(null);
+    } else if (jobState.forceOrientation) {
+      updateJobField('forceOrientation', null);
     } else {
       const currentRotated = optimalLayout.isRotated;
       setTestedOrientation(currentRotated ? 'straight' : 'rotated_90');
@@ -60,12 +82,18 @@ export default function Step3LayoutScreen({ onNext, onBack }) {
   };
 
   const handleApplyTestedTurn = () => {
-    updateJobField('manualUps', activeLayout.ups);
+    updateJobFields({
+      forceOrientation: testedOrientation,
+      manualUps: null
+    });
     setTestedOrientation(null);
   };
 
   const handleApplyAutoUps = () => {
-    updateJobField('manualUps', null);
+    updateJobFields({
+      manualUps: null,
+      forceOrientation: null
+    });
     setTestedOrientation(null);
   };
 
@@ -91,7 +119,7 @@ export default function Step3LayoutScreen({ onNext, onBack }) {
               style={[
                 styles.optimizedBadge,
                 {
-                  backgroundColor: testedOrientation
+                  backgroundColor: testedOrientation || jobState.forceOrientation
                     ? (theme.isDark ? '#1E3A8A' : '#DBEAFE')
                     : theme.colors.successSurface
                 }
@@ -101,13 +129,17 @@ export default function Step3LayoutScreen({ onNext, onBack }) {
                 style={[
                   styles.optimizedText,
                   {
-                    color: testedOrientation
+                    color: testedOrientation || jobState.forceOrientation
                       ? theme.colors.primaryContainer
                       : theme.colors.successText
                   }
                 ]}
               >
-                {testedOrientation ? 'TEST PREVIEW' : 'OPTIMIZED'}
+                {testedOrientation
+                  ? 'TEST PREVIEW'
+                  : jobState.forceOrientation
+                    ? 'CUSTOM TURN'
+                    : 'OPTIMIZED'}
               </Text>
             </View>
           </View>
@@ -122,7 +154,7 @@ export default function Step3LayoutScreen({ onNext, onBack }) {
             margin={jobState.margin}
             manualUps={jobState.manualUps}
             onToggleOrientation={handleToggleOrientation}
-            isTestingOrientation={Boolean(testedOrientation)}
+            isTestingOrientation={Boolean(testedOrientation || jobState.forceOrientation)}
           />
 
           {/* Banner when testing 90° turn orientation */}
@@ -141,7 +173,7 @@ export default function Step3LayoutScreen({ onNext, onBack }) {
                   {`Previewing ${testedOrientation === 'rotated_90' ? '90° Rotated' : '0° Straight'} Turn`}
                 </Text>
                 <Text style={[styles.testBannerSub, { color: theme.colors.textSecondary }]}>
-                  {`Yield: ${activeLayout.ups} Pcs (vs Optimal ${optimalLayout.ups} Pcs)`}
+                  {`Yield: ${activeLayout.ups} Pcs (vs Optimal ${bestAutoLayout.ups} Pcs)`}
                 </Text>
               </View>
               <View style={{ flexDirection: 'row', gap: 6 }}>
