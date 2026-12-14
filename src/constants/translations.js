@@ -11,6 +11,7 @@ export const TRANSLATIONS = {
     appSubtitle: 'Dehradun, Uttarakhand',
     pressBay: 'Press Bay #2',
     greeting: 'Namaste, Brijesh ji',
+    greetingPrefix: 'Namaste',
     statusTag: 'Industrial Blue Press Utility',
 
     // Navigation tabs
@@ -202,6 +203,7 @@ export const TRANSLATIONS = {
     themeSystem: 'System (ऑटो)',
     languageChoice: 'Language / भाषा / ભાષા',
     pressProfile: 'Press Profile',
+    ownerName: 'Owner Name',
     pressName: 'Press Name',
     pressLocation: 'Location',
     defaultRatesTitle: 'Shop Floor Default Rates',
@@ -232,6 +234,7 @@ export const TRANSLATIONS = {
     appSubtitle: 'देहरादून, उत्तराखण्ड',
     pressBay: 'प्रेस बे #2',
     greeting: 'नमस्ते, बृजेश जी',
+    greetingPrefix: 'नमस्ते',
     statusTag: 'इंडस्ट्रियल ब्लू प्रेस यूटिलिटी',
 
     // Navigation tabs
@@ -423,6 +426,7 @@ export const TRANSLATIONS = {
     themeSystem: 'सिस्टम (Auto)',
     languageChoice: 'भाषा (Language)',
     pressProfile: 'प्रेस प्रोफ़ाइल',
+    ownerName: 'मालिक का नाम',
     pressName: 'प्रेस का नाम',
     pressLocation: 'स्थान',
     defaultRatesTitle: 'शॉप फ्लोर मानक दरें',
@@ -453,6 +457,7 @@ export const TRANSLATIONS = {
     appSubtitle: 'દેહરાદૂન, ઉત્તરાખંડ',
     pressBay: 'પ્રેસ બે #2',
     greeting: 'નમસ્તે, બ્રિજેશ જી',
+    greetingPrefix: 'નમસ્તે',
     statusTag: 'ઇન્ડસ્ટ્રિયલ બ્લુ પ્રેસ યુટિલિટી',
 
     // Navigation tabs
@@ -644,6 +649,7 @@ export const TRANSLATIONS = {
     themeSystem: 'સિસ્ટમ (Auto)',
     languageChoice: 'ભાષા (Language)',
     pressProfile: 'પ્રેસ પ્રોફાઇલ',
+    ownerName: 'માલિકનું નામ',
     pressName: 'પ્રેસનું નામ',
     pressLocation: 'સ્થળ',
     defaultRatesTitle: 'શોપ ફ્લોર પ્રમાણભૂત દરો',

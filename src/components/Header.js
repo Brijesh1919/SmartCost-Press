@@ -9,7 +9,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useAppSettings } from '../context/AppSettingsContext';
 
 export default function Header() {
-  const { theme, t, language, setLanguage, setTheme } = useAppSettings();
+  const { theme, t, settings, language, setLanguage, setTheme } = useAppSettings();
 
   const cycleLanguage = () => {
     if (language === 'en') setLanguage('hi');
@@ -33,10 +33,10 @@ export default function Header() {
         />
         <View style={styles.brandTextCol}>
           <Text style={[styles.brandTitle, { color: theme.colors.textPrimary }]} numberOfLines={1}>
-            {t.appName}
+            {settings?.pressName?.trim() || t.appName}
           </Text>
           <Text style={[styles.brandSubtitle, { color: theme.colors.textSecondary }]} numberOfLines={1}>
-            {t.appSubtitle}
+            {settings?.location?.trim() || t.appSubtitle}
           </Text>
         </View>
       </View>

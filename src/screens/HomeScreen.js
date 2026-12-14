@@ -14,7 +14,7 @@ import { loadQuotations } from '../storage/quotationStorage';
 import { formatRupee, formatIndianNumber } from '../utils/currency';
 
 export default function HomeScreen({ onNavigateTab, onSelectQuotation, onOpenUtility }) {
-  const { theme, t } = useAppSettings();
+  const { theme, t, settings } = useAppSettings();
   const { resetJobCosting, setCurrentStep } = useCosting();
   const [recentQuotes, setRecentQuotes] = useState([]);
   const [refreshing, setRefreshing] = useState(false);
@@ -52,14 +52,9 @@ export default function HomeScreen({ onNavigateTab, onSelectQuotation, onOpenUti
     >
       {/* Hero Welcome Banner */}
       <View style={[styles.heroCard, { backgroundColor: theme.colors.tertiary }]}>
-        <View style={styles.heroTopRow}>
-          <View style={styles.bayBadge}>
-            <Text style={styles.bayBadgeText}>{t.pressBay}</Text>
-          </View>
-          <Text style={styles.statusTagText}>{t.statusTag}</Text>
-        </View>
-
-        <Text style={styles.heroGreeting}>{t.greeting}</Text>
+        <Text style={styles.heroGreeting}>
+          {settings?.ownerName?.trim() ? `${t.greetingPrefix}, ${settings.ownerName.trim()}` : t.greetingPrefix}
+        </Text>
         <Text style={styles.heroSubtitle}>{t.heroSubtitle}</Text>
 
         <View style={styles.heroCtaRow}>
@@ -75,23 +70,22 @@ export default function HomeScreen({ onNavigateTab, onSelectQuotation, onOpenUti
       </View>
 
       {/* Resume Draft Card */}
-      <Card style={styles.resumeCard}>
-        <View style={styles.resumeRow}>
-          <View style={[styles.resumeIconBadge, { backgroundColor: theme.colors.surfaceContainer }]}>
-            <MaterialIcons name="pending-actions" size={22} color={theme.colors.primaryContainer} />
+      <TouchableOpacity onPress={handleResumeDraft} activeOpacity={0.75}>
+        <Card style={styles.resumeCard}>
+          <View style={styles.resumeRow}>
+            <View style={[styles.resumeIconBadge, { backgroundColor: theme.colors.surfaceContainer }]}>
+              <MaterialIcons name="pending-actions" size={22} color={theme.colors.primaryContainer} />
+            </View>
+            <View style={{ flex: 1, paddingHorizontal: 10 }}>
+              <Text style={[styles.resumeTitle, { color: theme.colors.textPrimary }]}>{t.resumeDraft}</Text>
+              <Text style={[styles.resumeSub, { color: theme.colors.textSecondary }]}>{t.draftSubtitle}</Text>
+            </View>
+            <View style={[styles.resumeArrowBtn, { backgroundColor: theme.colors.surfaceContainerLow }]}>
+              <MaterialIcons name="arrow-forward" size={18} color={theme.colors.primaryContainer} />
+            </View>
           </View>
-          <View style={{ flex: 1, paddingHorizontal: 10 }}>
-            <Text style={[styles.resumeTitle, { color: theme.colors.textPrimary }]}>{t.resumeDraft}</Text>
-            <Text style={[styles.resumeSub, { color: theme.colors.textSecondary }]}>{t.draftSubtitle}</Text>
-          </View>
-          <TouchableOpacity
-            onPress={handleResumeDraft}
-            style={[styles.resumeArrowBtn, { backgroundColor: theme.colors.surfaceContainerLow }]}
-          >
-            <MaterialIcons name="arrow-forward" size={18} color={theme.colors.primaryContainer} />
-          </TouchableOpacity>
-        </View>
-      </Card>
+        </Card>
+      </TouchableOpacity>
 
       {/* Quick Utilities Section */}
       <View style={styles.sectionHeader}>
@@ -223,43 +217,20 @@ const styles = StyleSheet.create({
   },
   heroCard: {
     borderRadius: 16,
-    padding: 18,
+    padding: 20,
     marginBottom: 12
-  },
-  heroTopRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 10
-  },
-  bayBadge: {
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 6
-  },
-  bayBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0.5
-  },
-  statusTagText: {
-    color: 'rgba(255,255,255,0.7)',
-    fontSize: 10,
-    fontWeight: '500'
   },
   heroGreeting: {
     color: '#FFFFFF',
     fontSize: 22,
     fontWeight: '800',
-    marginBottom: 4
+    marginBottom: 6
   },
   heroSubtitle: {
     color: 'rgba(255,255,255,0.85)',
     fontSize: 13,
-    lineHeight: 18,
-    marginBottom: 16
+    lineHeight: 19,
+    marginBottom: 18
   },
   heroCtaRow: {
     flexDirection: 'row'

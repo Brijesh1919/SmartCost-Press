@@ -5,6 +5,7 @@
 
 export const DEFAULT_RATES = {
   // Business Profile
+  ownerName: 'Brijesh ji',
   pressName: 'Smart Printing Press',
   pressSubtitle: 'Industrial Offset & Digital Press',
   location: 'Dehradun, Uttarakhand',

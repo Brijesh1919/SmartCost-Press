@@ -95,6 +95,7 @@ function MainApp() {
   };
 
   const handleQuotationSaved = (savedQuote) => {
+    resetJobCosting();
     setActiveUtility(null);
     setSelectedQuotation(savedQuote);
     setActiveTab('quotations');

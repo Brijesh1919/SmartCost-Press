@@ -4,21 +4,17 @@
  * Faithful to Stitch Screen (75af58f46f2140ce8c286cd2adcbe6d4).
  */
 
-import React, { useState } from 'react';
+import React from 'react';
 import { View, Text, StyleSheet, ScrollView, Alert, TouchableOpacity } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import * as Sharing from 'expo-sharing';
-import * as FileSystem from 'expo-file-system';
 import { useAppSettings } from '../context/AppSettingsContext';
 import Card from '../components/Card';
 import InputField from '../components/InputField';
 import PillGroup from '../components/PillGroup';
 import ActionButton from '../components/ActionButton';
-import { exportAllData } from '../storage/quotationStorage';
 
 export default function SettingsScreen() {
   const { theme, t, settings, updateSettings, setLanguage, setTheme, resetSettings } = useAppSettings();
-  const [isExporting, setIsExporting] = useState(false);
 
   const handleResetDefaults = () => {
     Alert.alert(
@@ -36,18 +32,6 @@ export default function SettingsScreen() {
         }
       ]
     );
-  };
-
-  const handleExportBackup = async () => {
-    try {
-      setIsExporting(true);
-      const jsonString = await exportAllData();
-      Alert.alert('Export Successful', `Backup data prepared (${jsonString.length} bytes). Quotations and settings are safely stored.`);
-    } catch (e) {
-      Alert.alert('Export Failed', e.message);
-    } finally {
-      setIsExporting(false);
-    }
   };
 
   return (
@@ -145,6 +129,13 @@ export default function SettingsScreen() {
         </View>
 
         <InputField
+          label={t.ownerName}
+          value={settings.ownerName}
+          onChangeText={(txt) => updateSettings({ ownerName: txt })}
+          keyboardType="default"
+        />
+
+        <InputField
           label={t.pressName}
           value={settings.pressName}
           onChangeText={(txt) => updateSettings({ pressName: txt })}
@@ -239,19 +230,10 @@ export default function SettingsScreen() {
         </Text>
 
         <ActionButton
-          title={t.btnExportJson}
-          icon="download"
-          variant="secondary"
-          loading={isExporting}
-          onPress={handleExportBackup}
-        />
-
-        <ActionButton
           title={t.btnResetDefaults}
           icon="restart-alt"
           variant="danger"
           onPress={handleResetDefaults}
-          style={{ marginTop: 8 }}
         />
       </Card>
     </ScrollView>

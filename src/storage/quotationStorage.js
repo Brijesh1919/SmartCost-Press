@@ -8,10 +8,35 @@ import { STORAGE_KEYS } from './storageKeys';
 
 /**
  * Generates human readable quotation number, e.g. QT-2026-001
+ * Guarantees uniqueness against existing quotations even if earlier items were deleted.
  */
-export function generateQuotationId(existingCount = 0) {
+export function generateQuotationId(existingOrCount = 0) {
   const year = new Date().getFullYear();
-  const seq = String(existingCount + 1).padStart(3, '0');
+
+  if (Array.isArray(existingOrCount)) {
+    const existingIds = new Set(existingOrCount.map(q => q?.id).filter(Boolean));
+    const yearPrefix = `QT-${year}-`;
+    let maxSeq = 0;
+
+    for (const id of existingIds) {
+      if (typeof id === 'string' && id.startsWith(yearPrefix)) {
+        const num = parseInt(id.slice(yearPrefix.length), 10);
+        if (!Number.isNaN(num) && num > maxSeq) {
+          maxSeq = num;
+        }
+      }
+    }
+
+    let nextSeq = maxSeq + 1;
+    let candidate = `${yearPrefix}${String(nextSeq).padStart(3, '0')}`;
+    while (existingIds.has(candidate)) {
+      nextSeq += 1;
+      candidate = `${yearPrefix}${String(nextSeq).padStart(3, '0')}`;
+    }
+    return candidate;
+  }
+
+  const seq = String((Number(existingOrCount) || 0) + 1).padStart(3, '0');
   return `QT-${year}-${seq}`;
 }
 
@@ -37,7 +62,7 @@ export async function loadQuotations() {
 export async function saveQuotation(quotationData) {
   try {
     const currentList = await loadQuotations();
-    const id = quotationData.id || generateQuotationId(currentList.length);
+    const id = quotationData.id || generateQuotationId(currentList);
     
     const newQuotation = {
       id,

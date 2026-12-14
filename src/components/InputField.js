@@ -55,15 +55,16 @@ export default function InputField({
   }, [value, isFocused]);
 
   const handleChangeText = (incomingText) => {
-    // Convert regional comma to decimal dot
-    let sanitized = incomingText.replace(/,/g, '.');
-
     const isNumeric =
       keyboardType === 'numeric' ||
       keyboardType === 'decimal-pad' ||
       keyboardType === 'number-pad';
 
+    let sanitized = incomingText;
+
     if (isNumeric) {
+      // Convert regional comma to decimal dot for numeric fields only
+      sanitized = incomingText.replace(/,/g, '.');
       // Only allow valid numeric / decimal patterns (e.g. "", "8", "8.", "8.5", ".5")
       if (!/^[-]?\d*\.?\d*$/.test(sanitized)) {
         return;

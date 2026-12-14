@@ -94,7 +94,7 @@ export default function AppSplashScreen({ onFinish }) {
       <View style={styles.footer}>
         <View style={styles.badgeRow}>
           <View style={styles.greenDot} />
-          <Text style={styles.footerBadgeText}>100% Offline • Dehradun Press Edition</Text>
+          <Text style={styles.footerBadgeText}>Developed by BRIJESH SOLANKI</Text>
         </View>
         <Text style={styles.versionText}>SmartCost Press v1.0.0</Text>
       </View>
