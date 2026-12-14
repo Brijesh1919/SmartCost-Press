@@ -1,4 +1,4 @@
-/**
+﻿/**
  * translations.js
  * Complete bilingual dictionary for English and Hindi (हिन्दी).
  * All UI labels, navigation tabs, buttons, forms, and summaries are localized.
