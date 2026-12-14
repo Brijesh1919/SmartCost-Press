@@ -29,7 +29,7 @@ export function AppSettingsProvider({ children }) {
     init();
   }, []);
 
-  const language = settings.language || 'en';
+  const language = settings.language === 'hi' ? 'hi' : 'en';
   const t = TRANSLATIONS[language] || TRANSLATIONS.en;
 
   // Resolve theme

@@ -12,9 +12,7 @@ export default function Header() {
   const { theme, t, settings, language, setLanguage, setTheme } = useAppSettings();
 
   const cycleLanguage = () => {
-    if (language === 'en') setLanguage('hi');
-    else if (language === 'hi') setLanguage('gu');
-    else setLanguage('en');
+    setLanguage(language === 'en' ? 'hi' : 'en');
   };
 
   const toggleTheme = () => {
@@ -43,7 +41,7 @@ export default function Header() {
 
       {/* Action Controls */}
       <View style={styles.controlsRow}>
-        {/* Language Pill: EN / हि / ગુ */}
+        {/* Language Pill: EN / हि */}
         <TouchableOpacity
           onPress={cycleLanguage}
           activeOpacity={0.8}
@@ -69,17 +67,6 @@ export default function Header() {
             ]}
           >
             हि
-          </Text>
-          <Text style={[styles.langDivider, { color: theme.colors.outline }]}>/</Text>
-          <Text
-            style={[
-              styles.langText,
-              language === 'gu'
-                ? [styles.langActive, { color: theme.colors.primaryContainer }]
-                : { color: theme.colors.textSecondary }
-            ]}
-          >
-            ગુ
           </Text>
         </TouchableOpacity>
 

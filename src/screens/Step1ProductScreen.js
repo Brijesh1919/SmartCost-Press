@@ -55,7 +55,7 @@ export default function Step1ProductScreen({ onNext, onCancel }) {
         <View style={styles.productGrid}>
           {PRODUCTS.map((prod) => {
             const isSelected = jobState.productId === prod.id || jobState.product === prod.name;
-            const localizedName = language === 'hi' ? prod.hindiName : language === 'gu' ? prod.gujaratiName : prod.name;
+            const localizedName = language === 'hi' ? prod.hindiName : prod.name;
 
             return (
               <TouchableOpacity

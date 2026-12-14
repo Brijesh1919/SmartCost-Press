@@ -31,6 +31,6 @@ export const DEFAULT_RATES = {
 
   // App preferences
   theme: 'light', // 'light', 'dark', 'system'
-  language: 'en' // 'en', 'hi', 'gu'
+  language: 'en' // 'en', 'hi'
 };
 

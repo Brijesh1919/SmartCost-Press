@@ -131,10 +131,9 @@ export default function SettingsScreen() {
         <PillGroup
           options={[
             { label: 'English', value: 'en' },
-            { label: 'हिन्दी (Hindi)', value: 'hi' },
-            { label: 'ગુજરાતી (Gujarati)', value: 'gu' }
+            { label: 'हिन्दी (Hindi)', value: 'hi' }
           ]}
-          selectedValue={settings.language || 'en'}
+          selectedValue={settings.language === 'hi' ? 'hi' : 'en'}
           onSelect={(lang) => setLanguage(lang)}
         />
       </Card>
