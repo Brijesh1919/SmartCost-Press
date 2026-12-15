@@ -6,8 +6,8 @@
  * Supports smooth decimal entry (e.g. 0.5, 8.5) without point erasure.
  */
 
-import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
+import { View, Text, TextInput, StyleSheet, TouchableOpacity, Pressable } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useAppSettings } from '../context/AppSettingsContext';
 
@@ -28,6 +28,18 @@ export default function InputField({
 }) {
   const { theme } = useAppSettings();
   const [isFocused, setIsFocused] = useState(false);
+  const [pendingFocus, setPendingFocus] = useState(false);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (pendingFocus && isFocused) {
+      const timer = setTimeout(() => {
+        inputRef.current?.focus();
+        setPendingFocus(false);
+      }, 20);
+      return () => clearTimeout(timer);
+    }
+  }, [pendingFocus, isFocused]);
 
   // Maintain local string to support in-progress decimal typing like "8.", "0.", ".5"
   const [text, setText] = useState(
@@ -174,22 +186,36 @@ export default function InputField({
           </TouchableOpacity>
         )}
 
-        <TextInput
-          style={[
-            styles.input,
-            { color: theme.colors.textPrimary },
-            !editable && { color: theme.colors.textSecondary }
-          ]}
-          value={text}
-          onChangeText={handleChangeText}
-          keyboardType={keyboardType}
-          placeholder={placeholder}
-          placeholderTextColor={theme.colors.textMuted}
-          editable={editable}
-          textAlign="center"
-          onFocus={() => setIsFocused(true)}
-          onBlur={handleBlur}
-        />
+        <Pressable
+          style={{ flex: 1 }}
+          onPress={() => {
+            if (editable && !isFocused) {
+              setIsFocused(true);
+              setPendingFocus(true);
+            }
+          }}
+        >
+          <View pointerEvents={isFocused ? 'auto' : 'none'}>
+            <TextInput
+              ref={inputRef}
+              style={[
+                styles.input,
+                { color: theme.colors.textPrimary },
+                !editable && { color: theme.colors.textSecondary }
+              ]}
+              value={text}
+              onChangeText={handleChangeText}
+              keyboardType={keyboardType}
+              placeholder={placeholder}
+              placeholderTextColor={theme.colors.textMuted}
+              editable={editable}
+              scrollEnabled={false}
+              textAlign="center"
+              onFocus={() => setIsFocused(true)}
+              onBlur={handleBlur}
+            />
+          </View>
+        </Pressable>
 
         {unit ? (
           <View style={styles.unitBadge}>
